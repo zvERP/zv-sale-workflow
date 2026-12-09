@@ -1,0 +1,11 @@
+[project]
+name = "zverp-addons-sale-workflow"
+version = "18.0.20261209.0"
+dependencies = [
+    "odoo-addon-sale_product_exact_reference_search==18.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 18.0",
+]
