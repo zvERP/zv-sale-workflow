@@ -1,7 +1,7 @@
-from odoo.tests import common
+from odoo.tests import TransactionCase
 
 
-class TestSaleOrderReportLabel(common.TransactionCase):
+class TestSaleOrderReportLabel(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -26,7 +26,7 @@ class TestSaleOrderReportLabel(common.TransactionCase):
 
     def _render_sale_report_html(self, order):
         report = self.env.ref("sale.action_report_saleorder")
-        html, _ = report._render_qweb_html([order.id])
+        html, _report_type = report._render_qweb_html(report, order.ids)
         return html.decode() if isinstance(html, bytes) else html
 
     def test_01_order_uses_default_report_label(self):
@@ -44,6 +44,7 @@ class TestSaleOrderReportLabel(common.TransactionCase):
         report_html = self._render_sale_report_html(order)
         self.assertIn("Albaran", report_html)
         self.assertNotIn("Delivery note", report_html)
+        self.assertNotIn("Quotation #", report_html)
 
     def test_03_empty_label_falls_back_to_standard_title(self):
         order = self._create_sale_order(report_document_label=False)
