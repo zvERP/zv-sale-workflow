@@ -27,7 +27,7 @@ class TestSaleQuotationTermsOnly(common.TransactionCase):
                 "code": "700000",
                 "name": "Terms Test Income",
                 "account_type": "income",
-                "company_id": cls.env.company.id,
+                "company_ids": [Command.set(cls.env.company.ids)],
             }
         )
         cls.receivable_account = cls.env["account.account"].create(
@@ -35,7 +35,7 @@ class TestSaleQuotationTermsOnly(common.TransactionCase):
                 "code": "430000",
                 "name": "Terms Test Receivable",
                 "account_type": "asset_receivable",
-                "company_id": cls.env.company.id,
+                "company_ids": [Command.set(cls.env.company.ids)],
                 "reconcile": True,
             }
         )
@@ -91,3 +91,21 @@ class TestSaleQuotationTermsOnly(common.TransactionCase):
         invoice = order._create_invoices()
 
         self.assertFalse(invoice.narration)
+
+    def test_quotation_terms_are_not_copied_to_the_invoice(self):
+        order = self._create_sale_order()
+        order.note = "<p>Terms negotiated with the customer</p>"
+        order.action_confirm()
+        invoice = order._create_invoices()
+        invoice.invalidate_recordset(["narration"])
+
+        self.assertFalse(invoice.narration)
+
+    def test_manual_terms_on_the_invoice_are_kept(self):
+        order = self._create_sale_order()
+        order.action_confirm()
+        invoice = order._create_invoices()
+        invoice.narration = "<p>Terms agreed on the invoice</p>"
+        invoice.invalidate_recordset(["narration"])
+
+        self.assertIn("Terms agreed on the invoice", invoice.narration)
