@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': "extended_description",
 
@@ -11,7 +10,7 @@
     'license': "AGPL-3",
     'depends': ['sale'],
     'category': 'Uncategorized',
-    'version': '16.0.1.0',
+    'version': "18.0.1.0.0",
     'data': [
         'views/product.xml',
     ],
