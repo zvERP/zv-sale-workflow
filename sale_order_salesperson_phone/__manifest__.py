@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': "sale order salesperson phone",
 
@@ -13,7 +12,7 @@
     'website': "https://www.zverp.com",
 
     'category': 'Uncategorized',
-    'version': '16.0.1.0',
+    'version': "18.0.1.0.0",
     'license': 'AGPL-3',
 
     'depends': ['base', 'hr', 'sale'],
