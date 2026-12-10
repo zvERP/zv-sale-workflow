@@ -7,10 +7,10 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='vat']" position="after">
                 <field name="matricula_ids" context="{'default_partner_id': id}">
-                    <tree editable="bottom">
+                    <list editable="bottom">
                         <field name="name" />
                         <field name="brand_model" />
-                    </tree>
+                    </list>
                     <form>
                         <group>
                             <field name="name" />

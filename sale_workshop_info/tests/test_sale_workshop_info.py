@@ -230,7 +230,7 @@ class TestSaleWorkshopInfo(common.TransactionCase):
     def test_17_partner_view_uses_tags_widget_for_matriculas(self):
         partner_view = self.env.ref("sale_workshop_info.view_partner_form_inherit_matricula")
         self.assertIn("name=\"matricula_ids\"", partner_view.arch_db)
-        self.assertIn("<tree editable=\"bottom\">", partner_view.arch_db)
+        self.assertIn("<list editable=\"bottom\">", partner_view.arch_db)
 
     def test_13_order_write_matricula_syncs_legacy_plate(self):
         order = self.env["sale.order"].create({"partner_id": self.partner_multi_plate.id})

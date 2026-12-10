@@ -8,7 +8,7 @@
             <xpath expr="//sheet/notebook" position="before">
                 <group string="Workshop data">
                     <field name="is_workshop_quote" />
-                    <group attrs="{'invisible': [('is_workshop_quote', '=', False)]}">
+                    <group invisible="not is_workshop_quote">
                         <field name="workshop_brand_model" />
                         <field
                             name="matricula_id"
