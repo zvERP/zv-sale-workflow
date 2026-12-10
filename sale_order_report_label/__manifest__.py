@@ -1,7 +1,7 @@
 {
     "name": "Sale Order Report Label",
     "summary": "Editable label for the sale order report title",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "category": "Sales",
     "license": "AGPL-3",
     "author": "zvERP",
