@@ -3,7 +3,7 @@
 
 {
     "name": "Sale Quotation Terms Only",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "summary": "Apply default terms and conditions to quotations only",
     "category": "Sales",
     "license": "AGPL-3",
