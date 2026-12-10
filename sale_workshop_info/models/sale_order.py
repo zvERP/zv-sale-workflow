@@ -23,6 +23,24 @@ class SaleOrder(models.Model):
             else:
                 order.workshop_plate = False
 
+    def write(self, vals):
+        """Keep the workshop data in sync when the plate is written.
+
+        The onchange above only runs in form views, so writes coming from the
+        API (imports, wizards, other modules) have to do the same job here.
+        """
+        result = super().write(vals)
+        if vals.get("matricula_id"):
+            for order in self:
+                if "workshop_plate" not in vals:
+                    order.workshop_plate = order.matricula_id.name or False
+                if (
+                    "workshop_brand_model" not in vals
+                    and not order.workshop_brand_model
+                ):
+                    order.workshop_brand_model = order.matricula_id.brand_model or False
+        return result
+
     def _prepare_invoice(self):
         vals = super()._prepare_invoice()
         vals.update(

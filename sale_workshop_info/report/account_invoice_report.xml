@@ -10,6 +10,9 @@
                 t-value="(o.workshop_brand_model and o.workshop_brand_model.strip()) or o.matricula_id or (o.workshop_plate and o.workshop_plate.strip()) or o.workshop_km not in (False, None)"
             />
             <div t-if="o.is_workshop_quote and has_workshop_data" class="row mt16 mb16">
+                <div class="col-12 mb-2">
+                    <strong>Workshop data</strong>
+                </div>
                 <div t-if="o.workshop_brand_model" class="col-auto col-3 mw-100 mb-2">
                     <strong>Brand:</strong>
                     <p class="m-0" t-field="o.workshop_brand_model" />

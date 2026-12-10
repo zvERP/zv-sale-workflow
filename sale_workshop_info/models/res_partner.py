@@ -1,7 +1,7 @@
 # Copyright 2026
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class ResPartnerMatricula(models.Model):
@@ -17,14 +17,13 @@ class ResPartnerMatricula(models.Model):
         ondelete="cascade",
     )
 
-    def name_get(self):
-        result = []
+    @api.depends("name", "brand_model")
+    def _compute_display_name(self):
         for record in self:
             label = record.name or ""
             if record.brand_model:
                 label = f"{label} - {record.brand_model}"
-            result.append((record.id, label))
-        return result
+            record.display_name = label
 
 
 class ResPartner(models.Model):

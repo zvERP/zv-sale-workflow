@@ -61,20 +61,20 @@ class TestSaleWorkshopInfo(common.TransactionCase):
         return order
 
     def _render_sale_report_html(self, order, proforma=False):
-        report = self.env.ref("sale.action_report_saleorder")
-        context = dict(self.env.context)
         if proforma:
-            proforma_report = self.env.ref("sale.action_report_pro_forma", False)
-            if proforma_report:
-                report = proforma_report
-            else:
-                context["proforma"] = True
-        html, _ = report.with_context(context)._render_qweb_html([order.id])
+            report = self.env.ref("sale.action_report_pro_forma_invoice")
+        else:
+            report = self.env.ref("sale.action_report_saleorder")
+        html, _report_type = self.env["ir.actions.report"]._render_qweb_html(
+            report, [order.id]
+        )
         return html.decode() if isinstance(html, bytes) else html
 
     def _render_invoice_report_html(self, invoice):
         report = self.env.ref("account.account_invoices")
-        html, _ = report._render_qweb_html([invoice.id])
+        html, _report_type = self.env["ir.actions.report"]._render_qweb_html(
+            report, [invoice.id]
+        )
         return html.decode() if isinstance(html, bytes) else html
 
     def test_01_quote_without_check_does_not_show_block(self):
@@ -336,3 +336,32 @@ class TestSaleWorkshopInfo(common.TransactionCase):
 
         invoice_html = self._render_invoice_report_html(invoice)
         self.assertIn("Workshop data", invoice_html)
+
+    def test_18_matricula_display_name_contains_plate_and_brand_model(self):
+        plate = self.matricula_model.create(
+            {
+                "name": "4444DDD",
+                "partner_id": self.partner.id,
+                "brand_model": "Fiat 500",
+            }
+        )
+        self.assertEqual(plate.display_name, "4444DDD - Fiat 500")
+
+        plate.brand_model = False
+        self.assertEqual(plate.display_name, "4444DDD")
+
+    def test_19_order_write_matricula_syncs_plate_and_brand_model(self):
+        plate = self.matricula_model.create(
+            {
+                "name": "5555EEE",
+                "partner_id": self.partner.id,
+                "brand_model": "Kia Sportage",
+            }
+        )
+        order = self.env["sale.order"].create({"partner_id": self.partner.id})
+        order.write({"matricula_id": plate.id})
+        self.assertEqual(order.workshop_plate, "5555EEE")
+        self.assertEqual(order.workshop_brand_model, "Kia Sportage")
+
+        order.write({"matricula_id": plate.id, "workshop_plate": "MANUAL"})
+        self.assertEqual(order.workshop_plate, "MANUAL")
