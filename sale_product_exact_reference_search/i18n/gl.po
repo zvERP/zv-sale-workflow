@@ -1,0 +1,21 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sale_product_exact_reference_search\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Galician\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: sale_product_exact_reference_search
+#: model:ir.model,name:sale_product_exact_reference_search.model_product_template
+msgid "Product"
+msgstr "Produto"
+
+#. module: sale_product_exact_reference_search
+#: model:ir.model,name:sale_product_exact_reference_search.model_product_product
+msgid "Product Variant"
+msgstr "Variante de produto"

@@ -1,0 +1,149 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sale_workshop_info\n"
+"Report-Msgid-Bugs-To: \n"
+"Language-Team: Galician\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: sale_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.report_invoice_document_inherit_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.report_saleorder_document_inherit_workshop_info
+msgid "<strong>Brand:</strong>"
+msgstr "<strong>Marca:</strong>"
+
+#. module: sale_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.report_invoice_document_inherit_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.report_saleorder_document_inherit_workshop_info
+msgid "<strong>Kilometers:</strong>"
+msgstr "<strong>Quilómetros:</strong>"
+
+#. module: sale_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.report_invoice_document_inherit_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.report_saleorder_document_inherit_workshop_info
+msgid "<strong>License Plate:</strong>"
+msgstr "<strong>Matrícula:</strong>"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_bank_statement_line__workshop_brand_model
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_move__workshop_brand_model
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_payment__workshop_brand_model
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__brand_model
+#: model:ir.model.fields,field_description:sale_workshop_info.field_sale_order__workshop_brand_model
+msgid "Brand/Model"
+msgstr "Marca/Modelo"
+
+#. module: sale_workshop_info
+#: model:ir.model,name:sale_workshop_info.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__create_date
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__display_name
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_workshop_info
+#: model:ir.model,name:sale_workshop_info.model_account_move
+msgid "Journal Entry"
+msgstr "Asento contable"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_bank_statement_line__workshop_km
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_move__workshop_km
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_payment__workshop_km
+#: model:ir.model.fields,field_description:sale_workshop_info.field_sale_order__workshop_km
+msgid "Kilometers"
+msgstr "Quilómetros"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula____last_update
+msgid "Last Modified on"
+msgstr "Última modificación o"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__write_date
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: sale_workshop_info
+#: model:ir.model,name:sale_workshop_info.model_res_partner_matricula
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_bank_statement_line__matricula_id
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_move__matricula_id
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_payment__matricula_id
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__name
+#: model:ir.model.fields,field_description:sale_workshop_info.field_sale_order__matricula_id
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.view_partner_search_inherit_matricula
+msgid "License Plate"
+msgstr "Matrícula"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_fsm_location__matricula_ids
+#: model:ir.model.fields,field_description:sale_workshop_info.field_fsm_person__matricula_ids
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_brand__matricula_ids
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner__matricula_ids
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_users__matricula_ids
+msgid "License Plates"
+msgstr "Matrículas"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_res_partner_matricula__partner_id
+msgid "Owner"
+msgstr "Propietario"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_bank_statement_line__workshop_plate
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_move__workshop_plate
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_payment__workshop_plate
+#: model:ir.model.fields,field_description:sale_workshop_info.field_sale_order__workshop_plate
+msgid "Plate"
+msgstr "Prato"
+
+#. module: sale_workshop_info
+#: model:ir.model,name:sale_workshop_info.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venda"
+
+#. module: sale_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.view_move_form_inherit_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.view_order_form_inherit_workshop_info
+msgid "Select License Plate"
+msgstr "Seleccionar matrícula"
+
+#. module: sale_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.view_move_form_inherit_workshop_info
+#: model_terms:ir.ui.view,arch_db:sale_workshop_info.view_order_form_inherit_workshop_info
+msgid "Workshop data"
+msgstr "Datos do taller"
+
+#. module: sale_workshop_info
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_bank_statement_line__is_workshop_quote
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_move__is_workshop_quote
+#: model:ir.model.fields,field_description:sale_workshop_info.field_account_payment__is_workshop_quote
+#: model:ir.model.fields,field_description:sale_workshop_info.field_sale_order__is_workshop_quote
+msgid "Workshop quote"
+msgstr "Orzamento do taller"
